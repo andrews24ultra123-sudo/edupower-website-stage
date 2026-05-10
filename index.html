@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#110D41" />
+  <title>Edupower — Tuition Centre &amp; Daycare in Taman Botani, Ipoh</title>
+  <meta name="description" content="Edupower is a warm, friendly tuition centre and daycare in Taman Botani, Ipoh. After-school care, holiday programmes, and tuition in English, Math, Science, Chinese, and Malay for primary school children." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ms_MY" />
+  <meta property="og:title" content="Edupower — Tuition Centre & Daycare in Taman Botani, Ipoh" />
+  <meta property="og:description" content="A caring place where your child learns, grows and thrives. Tuition, daycare, after-school care and holiday programmes in Ipoh." />
+  <meta property="og:image" content="https://placehold.co/1200x630/110D41/ffffff/png?text=Edupower" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23110D41'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Poppins,sans-serif' font-weight='700' font-size='34' fill='white'%3EE%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy:    "#110D41",
+              blue:    "#4F8EF7",
+              bluedark:"#2563EB",
+              sky:     "#EEF4FF",
+              bg:      "#FAFBFF",
+              indigo:  "#6366F1",
+              indigodark:"#4338CA",
+              ink:     "#1E293B",
+              muted:   "#64748B",
+              whatsapp:"#25D366",
+              whatsappdark:"#128C7E",
+            },
+          },
+          fontFamily: {
+            display:["Poppins","system-ui","sans-serif"],
+            body:["Nunito","system-ui","sans-serif"],
+          },
+          boxShadow: {
+            card:   "0 4px 16px -4px rgb(17 13 65 / 0.10), 0 1px 4px -1px rgb(17 13 65 / 0.06)",
+            blue:   "0 10px 30px -10px rgb(79 142 247 / 0.30), 0 2px 6px -2px rgb(79 142 247 / 0.14)",
+            bluelg: "0 20px 44px -12px rgb(79 142 247 / 0.35), 0 4px 12px -4px rgb(79 142 247 / 0.18)",
+            polaroid:"0 10px 22px -8px rgb(17 13 65 / 0.16), 0 3px 7px -3px rgb(17 13 65 / 0.08)",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior:smooth; }
+    body { font-family:"Nunito",system-ui,sans-serif; color:#1E293B; background:#FAFBFF; line-height:1.7; -webkit-font-smoothing:antialiased; }
+    h1,h2,h3,h4 { font-family:"Poppins",system-ui,sans-serif; letter-spacing:-0.02em; line-height:1.15; color:#110D41; }
+    section { scroll-margin-top:80px; }
+
+    /* Hero background — cool blue radials */
+    .hero-bg {
+      background-color: #FAFBFF;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(79,142,247,0.14), transparent 50%),
+        radial-gradient(circle at 90% 10%, rgba(99,102,241,0.10), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(79,142,247,0.08), transparent 55%);
+    }
+
+    /* Subtle noise grain */
+    .grain { position:relative; }
+    .grain::before {
+      content:""; position:absolute; inset:0; pointer-events:none; opacity:0.03; mix-blend-mode:multiply; z-index:0;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/></svg>");
+    }
+    .grain > * { position:relative; z-index:1; }
+
+    /* Gallery polaroid tilts */
+    .tilt-l { transform:rotate(-1.6deg); }
+    .tilt-r { transform:rotate(1.6deg); }
+    .gallery-item { transition:transform 280ms cubic-bezier(.34,1.56,.64,1), box-shadow 280ms ease; }
+    .gallery-item:hover { transform:rotate(0deg) translateY(-4px); }
+
+    /* FAQ accordion */
+    details>summary { list-style:none; cursor:pointer; }
+    details>summary::-webkit-details-marker { display:none; }
+    details[open] .faq-chevron { transform:rotate(180deg); }
+    .faq-chevron { transition:transform 220ms ease; }
+
+    /* Buttons */
+    .btn { transition:transform 180ms ease, box-shadow 220ms ease, background-color 180ms ease, color 180ms ease; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn:active { transform:translateY(0); }
+    .btn:focus-visible { outline:3px solid #a5b4fc; outline-offset:3px; }
+
+    /* Hero image overlay */
+    .hero-photo { position:relative; }
+    .hero-photo::after {
+      content:""; position:absolute; inset:0; border-radius:inherit;
+      background:linear-gradient(to top, rgba(17,13,65,0.15), transparent 60%);
+      mix-blend-mode:multiply; pointer-events:none;
+    }
+
+    /* Floating WhatsApp */
+    @keyframes wa-pulse {
+      0%,100% { transform:scale(1);    box-shadow:0 12px 28px -10px rgb(37 211 102 / 0.55); }
+      50%      { transform:scale(1.04); box-shadow:0 16px 36px -10px rgb(37 211 102 / 0.65); }
+    }
+    .wa-float { animation:wa-pulse 2.6s ease-in-out infinite; }
+    .wa-float:hover { animation-play-state:paused; }
+
+    /* Language toggle */
+    .lang-btn { transition:background-color 150ms ease, color 150ms ease; }
+    .lang-btn.active { background-color:#110D41; color:#fff; }
+
+    /* Decorative top bar on section labels */
+    .section-label { display:inline-flex; align-items:center; gap:8px; }
+    .section-label::before { content:""; display:block; width:20px; height:3px; border-radius:999px; background:#4F8EF7; flex-shrink:0; }
+
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .wa-float { animation:none; }
+      .gallery-item { transition:none; }
+    }
+  </style>
+</head>
+<body class="font-body text-brand-ink bg-brand-bg">
+
+<!-- ===== EDIT BUSINESS DETAILS HERE =====
+     Phone:    +60 12-422 8274  →  tel:+60124228274
+     WhatsApp: https://wa.me/60124228274
+     Address:  [TODO]
+     Email:    [TODO]
+     Hours:    [TODO]
+     Replace placehold.co images before launch.
+===================================== -->
+
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:text-brand-navy focus:px-4 focus:py-2 focus:rounded-full" data-i18n="a11y.skip">Skip to content</a>
+
+<!-- 1. NAVBAR -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-100 shadow-card">
+  <nav class="max-w-7xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4" aria-label="Primary">
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-2.5 shrink-0">
+      <span class="grid place-items-center w-10 h-10 rounded-2xl bg-brand-navy text-white shadow-blue">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+      </span>
+      <span class="font-display font-bold text-xl tracking-tight text-brand-navy">Edu<span class="text-brand-blue">power</span></span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="hidden lg:flex items-center gap-6 text-[15px] font-semibold text-brand-ink">
+      <li><a href="#home"     class="hover:text-brand-blue transition-colors" data-i18n="nav.home">Home</a></li>
+      <li><a href="#services" class="hover:text-brand-blue transition-colors" data-i18n="nav.services">Services</a></li>
+      <li><a href="#why-us"   class="hover:text-brand-blue transition-colors" data-i18n="nav.whyus">Why Us</a></li>
+      <li><a href="#gallery"  class="hover:text-brand-blue transition-colors" data-i18n="nav.gallery">Gallery</a></li>
+      <li><a href="#faq"      class="hover:text-brand-blue transition-colors" data-i18n="nav.faq">FAQ</a></li>
+      <li><a href="#contact"  class="hover:text-brand-blue transition-colors" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center gap-2 ml-auto lg:ml-0">
+      <!-- Language toggle -->
+      <div class="flex items-center gap-0.5 bg-slate-100 rounded-full px-1 py-1">
+        <button data-lang="en" onclick="setLang('en')" class="lang-btn active px-2.5 py-1 rounded-full text-xs font-bold text-brand-ink">EN</button>
+        <button data-lang="ms" onclick="setLang('ms')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-brand-ink">BM</button>
+        <button data-lang="zh" onclick="setLang('zh')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold text-brand-ink">中文</button>
+      </div>
+      <!-- WhatsApp CTA -->
+      <a href="https://wa.me/60124228274" target="_blank" rel="noopener"
+         class="btn hidden sm:inline-flex items-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappdark text-white font-semibold px-4 py-2.5 rounded-full shadow-blue text-sm">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span data-i18n="nav.whatsapp">WhatsApp Us</span>
+      </a>
+      <!-- Hamburger -->
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"
+              class="lg:hidden btn grid place-items-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200">
+        <i data-lucide="menu" class="w-5 h-5" id="menu-icon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-100 bg-white">
+    <div class="px-5 pt-4 pb-2 flex gap-1">
+      <button data-lang="en" onclick="setLang('en')" class="lang-btn active px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 text-brand-ink">EN</button>
+      <button data-lang="ms" onclick="setLang('ms')" class="lang-btn px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 text-brand-ink">BM</button>
+      <button data-lang="zh" onclick="setLang('zh')" class="lang-btn px-3 py-1.5 rounded-full text-xs font-bold border border-slate-200 text-brand-ink">中文</button>
+    </div>
+    <ul class="px-5 pb-4 flex flex-col gap-1 text-[16px] font-semibold text-brand-ink">
+      <li><a href="#home"     class="block py-2.5 hover:text-brand-blue" data-i18n="nav.home">Home</a></li>
+      <li><a href="#services" class="block py-2.5 hover:text-brand-blue" data-i18n="nav.services">Services</a></li>
+      <li><a href="#why-us"   class="block py-2.5 hover:text-brand-blue" data-i18n="nav.whyus">Why Us</a></li>
+      <li><a href="#gallery"  class="block py-2.5 hover:text-brand-blue" data-i18n="nav.gallery">Gallery</a></li>
+      <li><a href="#faq"      class="block py-2.5 hover:text-brand-blue" data-i18n="nav.faq">FAQ</a></li>
+      <li><a href="#contact"  class="block py-2.5 hover:text-brand-blue" data-i18n="nav.contact">Contact</a></li>
+      <li class="pt-2">
+        <a href="https://wa.me/60124228274" target="_blank" rel="noopener"
+           class="btn inline-flex items-center gap-2 bg-brand-whatsapp text-white font-semibold px-4 py-2.5 rounded-full text-sm">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span data-i18n="nav.whatsapp">WhatsApp Us</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 2. HERO -->
+<section id="home" class="hero-bg grain">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <div>
+      <span class="section-label text-brand-blue text-base sm:text-lg font-extrabold uppercase tracking-widest" data-i18n="hero.badge">Tuition Centre &amp; Daycare in Ipoh</span>
+      <h1 class="mt-5 text-[40px] leading-[1.05] sm:text-5xl lg:text-[3.75rem] font-bold text-brand-navy" data-i18n-html="hero.h1">
+        A place where your child <span class="text-brand-blue">learns,</span> <span class="text-brand-blue">grows</span> <span class="text-brand-navy">&amp;</span> <span class="text-brand-blue">thrives</span>
+      </h1>
+      <p class="mt-5 text-lg text-slate-600 max-w-xl leading-relaxed" data-i18n="hero.sub">
+        Edupower is Taman Botani's trusted tuition centre and daycare for primary school children — small classes, caring teachers, and a safe, conducive learning environment.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="https://wa.me/60124228274?text=Hi%20Edupower%2C%20I'd%20like%20to%20enquire%20about%20your%20services"
+           target="_blank" rel="noopener"
+           class="btn inline-flex items-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappdark text-white font-bold px-6 py-3.5 rounded-full shadow-bluelg">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span data-i18n="hero.cta.wa">WhatsApp Us</span>
+        </a>
+        <a href="#services"
+           class="btn inline-flex items-center gap-2 bg-white text-brand-navy font-bold px-6 py-3.5 rounded-full border-2 border-slate-200 hover:border-brand-blue shadow-card">
+          <span data-i18n="hero.cta.services">View Services</span>
+          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        </a>
+      </div>
+      <div class="mt-8 flex items-center gap-4 text-sm text-slate-500">
+        <div class="flex -space-x-2">
+          <span class="w-9 h-9 rounded-full bg-blue-100 border-2 border-white grid place-items-center"><i data-lucide="smile" class="w-4 h-4 text-brand-blue"></i></span>
+          <span class="w-9 h-9 rounded-full bg-indigo-100 border-2 border-white grid place-items-center"><i data-lucide="heart" class="w-4 h-4 text-brand-indigo"></i></span>
+          <span class="w-9 h-9 rounded-full bg-sky-100 border-2 border-white grid place-items-center"><i data-lucide="star" class="w-4 h-4 text-sky-500"></i></span>
+        </div>
+        <span data-i18n="hero.trust">Loved by parents across Ipoh</span>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="hero-photo rounded-[28px] overflow-hidden shadow-bluelg ring-2 ring-slate-100">
+        <!-- TODO: Replace with real Edupower photo -->
+        <img src="https://placehold.co/800x640/EEF4FF/4F8EF7/png?text=Happy+Kids+Learning"
+             data-i18n-alt="hero.img.alt"
+             alt="Children smiling and learning together at Edupower"
+             class="w-full h-full object-cover" loading="eager" />
+      </div>
+      <!-- Floating accent cards -->
+      <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-4 bg-white rounded-2xl px-4 py-3 shadow-blue">
+        <span class="grid place-items-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </span>
+        <div class="text-sm">
+          <div class="font-bold text-brand-navy leading-tight" data-i18n="hero.card1.title">Safe &amp; Caring</div>
+          <div class="text-slate-500 leading-tight text-xs" data-i18n="hero.card1.sub">Trusted by parents</div>
+        </div>
+      </div>
+      <div class="hidden sm:flex items-center gap-3 absolute -top-4 -right-3 bg-white rounded-2xl px-4 py-3 shadow-blue">
+        <span class="grid place-items-center w-10 h-10 rounded-xl bg-blue-100 text-brand-blue shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </span>
+        <div class="text-sm">
+          <div class="font-bold text-brand-navy leading-tight" data-i18n="hero.card2.title">Small Classes</div>
+          <div class="text-slate-500 leading-tight text-xs" data-i18n="hero.card2.sub">Personal attention</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ABOUT -->
+<section id="about" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-start">
+    <div class="lg:col-span-5">
+      <span class="section-label text-brand-blue font-bold text-sm uppercase tracking-wider" data-i18n="about.label">About Edupower</span>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-bold" data-i18n="about.h2">A second home where every child feels seen.</h2>
+    </div>
+    <div class="lg:col-span-7">
+      <p class="text-lg text-slate-600" data-i18n="about.p1">
+        At Edupower, we believe every child deserves a learning space that feels as warm as home. From after-school tuition to all-day daycare, our caring teachers help your child build confidence, curiosity, and strong study habits — at a pace that works for them.
+      </p>
+      <p class="mt-4 text-slate-600" data-i18n="about.p2">
+        Right here in Taman Botani, Ipoh, we keep our class sizes small so no child gets left behind. We focus on the things that matter most: kindness, consistency, and steady progress.
+      </p>
+    </div>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 mt-12">
+    <div class="grain bg-brand-sky rounded-[28px] p-6 sm:p-10 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      <!-- TODO: Replace stat numbers with real ones -->
+      <div class="text-center">
+        <div class="font-display font-bold text-4xl sm:text-5xl text-brand-blue">1:8</div>
+        <div class="mt-1.5 font-semibold text-brand-navy" data-i18n="about.stat1.label">Small Class Sizes</div>
+        <div class="text-xs text-slate-500 mt-0.5" data-i18n="about.stat1.sub">Teacher-to-student ratio</div>
+      </div>
+      <div class="text-center">
+        <div class="font-display font-bold text-4xl sm:text-5xl text-brand-indigo">10+</div>
+        <div class="mt-1.5 font-semibold text-brand-navy" data-i18n="about.stat2.label">Caring Teachers</div>
+        <div class="text-xs text-slate-500 mt-0.5" data-i18n="about.stat2.sub">Patient &amp; experienced</div>
+      </div>
+      <div class="text-center">
+        <div class="font-display font-bold text-4xl sm:text-5xl text-brand-blue">8+</div>
+        <div class="mt-1.5 font-semibold text-brand-navy" data-i18n="about.stat3.label">Years Experience</div>
+        <div class="text-xs text-slate-500 mt-0.5" data-i18n="about.stat3.sub">Serving Ipoh families</div>
+      </div>
+      <div class="text-center">
+        <div class="font-display font-bold text-4xl sm:text-5xl text-brand-indigo">200+</div>
+        <div class="mt-1.5 font-semibold text-brand-navy" data-i18n="about.stat4.label">Happy Students</div>
+        <div class="text-xs text-slate-500 mt-0.5" data-i18n="about.stat4.sub">Past &amp; present</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SERVICES -->
+<section id="services" class="py-16 sm:py-20 bg-brand-bg">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <span class="section-label text-brand-blue font-bold text-sm uppercase tracking-wider" data-i18n="services.label">Our Services</span>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-bold" data-i18n="services.h2">Care and learning, all under one roof.</h2>
+      <p class="mt-4 text-slate-600" data-i18n="services.p">From homework help to a full day of supervised care, here's how Edupower supports your family's everyday.</p>
+    </div>
+
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Tuition -->
+      <article class="rounded-3xl p-6 bg-white border border-slate-100 shadow-card hover:-translate-y-1 transition-transform duration-300">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-blue-100 text-brand-blue">
+          <i data-lucide="book-open-text" class="w-6 h-6"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-bold text-brand-navy" data-i18n="svc.tuition.title">Tuition Classes</h3>
+        <p class="mt-2 text-sm text-slate-600" data-i18n="svc.tuition.desc">Subject tuition for primary school children, taught patiently and clearly so concepts actually stick.</p>
+        <div class="mt-4 flex flex-wrap gap-1.5">
+          <span class="text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-800 px-2.5 py-1 rounded-full" data-i18n="svc.chip.english">English</span>
+          <span class="text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-800 px-2.5 py-1 rounded-full" data-i18n="svc.chip.math">Math</span>
+          <span class="text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-800 px-2.5 py-1 rounded-full" data-i18n="svc.chip.science">Science</span>
+          <span class="text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-800 px-2.5 py-1 rounded-full" data-i18n="svc.chip.chinese">Chinese</span>
+          <span class="text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-800 px-2.5 py-1 rounded-full" data-i18n="svc.chip.malay">Malay</span>
+        </div>
+      </article>
+
+      <!-- Daycare -->
+      <article class="rounded-3xl p-6 bg-white border border-slate-100 shadow-card hover:-translate-y-1 transition-transform duration-300">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-indigo-100 text-brand-indigodark">
+          <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-bold text-brand-navy" data-i18n="svc.daycare.title">Daycare</h3>
+        <p class="mt-2 text-sm text-slate-600" data-i18n="svc.daycare.desc">Safe, nurturing supervision in a clean, child-friendly space — so working parents have peace of mind.</p>
+        <ul class="mt-4 space-y-1.5 text-sm text-slate-600">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-indigo mt-1 shrink-0"></i><span data-i18n="svc.daycare.li1">Caring, watchful staff</span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-indigo mt-1 shrink-0"></i><span data-i18n="svc.daycare.li2">Healthy meals &amp; snacks</span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-brand-indigo mt-1 shrink-0"></i><span data-i18n="svc.daycare.li3">Quiet rest time</span></li>
+        </ul>
+      </article>
+
+      <!-- After-school -->
+      <article class="rounded-3xl p-6 bg-white border border-slate-100 shadow-card hover:-translate-y-1 transition-transform duration-300">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-sky-100 text-sky-600">
+          <i data-lucide="bus" class="w-6 h-6"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-bold text-brand-navy" data-i18n="svc.after.title">After-school Care</h3>
+        <p class="mt-2 text-sm text-slate-600" data-i18n="svc.after.desc">School pickup, supervised homework, and a hot meal — your child stays productive after the bell.</p>
+        <ul class="mt-4 space-y-1.5 text-sm text-slate-600">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-500 mt-1 shrink-0"></i><span data-i18n="svc.after.li1">School pickup</span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-500 mt-1 shrink-0"></i><span data-i18n="svc.after.li2">Homework supervision</span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-sky-500 mt-1 shrink-0"></i><span data-i18n="svc.after.li3">Lunch &amp; tea provided</span></li>
+        </ul>
+      </article>
+
+      <!-- Holiday -->
+      <article class="rounded-3xl p-6 bg-white border border-slate-100 shadow-card hover:-translate-y-1 transition-transform duration-300">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-violet-100 text-violet-600">
+          <i data-lucide="party-popper" class="w-6 h-6"></i>
+        </span>
+        <h3 class="mt-5 text-xl font-bold text-brand-navy" data-i18n="svc.holiday.title">Holiday Programmes</h3>
+        <p class="mt-2 text-sm text-slate-600" data-i18n="svc.holiday.desc">Engaging activities during school breaks — crafts, games, and learning that feels like fun.</p>
+        <ul class="mt-4 space-y-1.5 text-sm text-slate-600">
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-500 mt-1 shrink-0"></i><span data-i18n="svc.holiday.li1">Themed weekly activities</span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-500 mt-1 shrink-0"></i><span data-i18n="svc.holiday.li2">Light revision built in</span></li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 text-violet-500 mt-1 shrink-0"></i><span data-i18n="svc.holiday.li3">School holidays only</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. WHY US -->
+<section id="why-us" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <span class="section-label text-brand-blue font-bold text-sm uppercase tracking-wider" data-i18n="whyus.label">Why Choose Edupower</span>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-bold" data-i18n="whyus.h2">Built around the things parents care about.</h2>
+    </div>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-brand-bg rounded-3xl p-6 border border-slate-100 shadow-card">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-blue-100 text-brand-blue"><i data-lucide="users" class="w-6 h-6"></i></span>
+        <h3 class="mt-5 text-lg font-bold text-brand-navy" data-i18n="whyus.c1.title">Small Class Sizes</h3>
+        <p class="mt-1.5 text-sm text-slate-600" data-i18n="whyus.c1.desc">Fewer students per class so every child gets the attention they deserve.</p>
+      </div>
+      <div class="bg-brand-bg rounded-3xl p-6 border border-slate-100 shadow-card">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-indigo-100 text-brand-indigodark"><i data-lucide="badge-check" class="w-6 h-6"></i></span>
+        <h3 class="mt-5 text-lg font-bold text-brand-navy" data-i18n="whyus.c2.title">Experienced Teachers</h3>
+        <p class="mt-1.5 text-sm text-slate-600" data-i18n="whyus.c2.desc">Patient, qualified educators who genuinely enjoy working with children.</p>
+      </div>
+      <div class="bg-brand-bg rounded-3xl p-6 border border-slate-100 shadow-card">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600"><i data-lucide="hand-coins" class="w-6 h-6"></i></span>
+        <h3 class="mt-5 text-lg font-bold text-brand-navy" data-i18n="whyus.c3.title">Affordable Fees</h3>
+        <p class="mt-1.5 text-sm text-slate-600" data-i18n="whyus.c3.desc">Honest, family-friendly pricing — quality care without the strain on your budget.</p>
+      </div>
+      <div class="bg-brand-bg rounded-3xl p-6 border border-slate-100 shadow-card">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600"><i data-lucide="shield-check" class="w-6 h-6"></i></span>
+        <h3 class="mt-5 text-lg font-bold text-brand-navy" data-i18n="whyus.c4.title">Safe &amp; Nurturing</h3>
+        <p class="mt-1.5 text-sm text-slate-600" data-i18n="whyus.c4.desc">A clean, secure environment where your child feels welcomed and protected.</p>
+      </div>
+      <div class="bg-brand-bg rounded-3xl p-6 border border-slate-100 shadow-card">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-sky-100 text-sky-600"><i data-lucide="lightbulb" class="w-6 h-6"></i></span>
+        <h3 class="mt-5 text-lg font-bold text-brand-navy" data-i18n="whyus.c5.title">Conducive Atmosphere</h3>
+        <p class="mt-1.5 text-sm text-slate-600" data-i18n="whyus.c5.desc">Quiet spaces, friendly faces, and routines that help children focus and learn.</p>
+      </div>
+      <div class="bg-brand-bg rounded-3xl p-6 border border-slate-100 shadow-card">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl bg-violet-100 text-violet-600"><i data-lucide="user-round-search" class="w-6 h-6"></i></span>
+        <h3 class="mt-5 text-lg font-bold text-brand-navy" data-i18n="whyus.c6.title">Personalised Attention</h3>
+        <p class="mt-1.5 text-sm text-slate-600" data-i18n="whyus.c6.desc">We notice when a child is struggling — and we slow down to help them through it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. GALLERY -->
+<section id="gallery" class="py-16 sm:py-20 bg-brand-sky">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-2xl">
+      <span class="section-label text-brand-blue font-bold text-sm uppercase tracking-wider" data-i18n="gallery.label">Gallery</span>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-bold" data-i18n="gallery.h2">A peek inside Edupower.</h2>
+      <p class="mt-4 text-slate-600"><span data-i18n="gallery.p">Bright spaces, busy minds, and lots of smiles.</span> <span class="italic text-slate-400" data-i18n="gallery.note">(Photos below are placeholders — swap with your own.)</span></p>
+    </div>
+    <!-- TODO: Replace placehold.co images with real Edupower photos -->
+    <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+      <figure class="gallery-item tilt-l bg-white p-2.5 pb-4 rounded-2xl shadow-polaroid">
+        <img src="https://placehold.co/400x500/EEF4FF/4F8EF7/png?text=Reading+Time" data-i18n-alt="gal.alt.0" alt="Children reading together at Edupower" class="w-full h-56 object-cover rounded-xl" loading="lazy" />
+        <figcaption class="mt-2 text-center text-xs font-semibold text-slate-500" data-i18n="gal.cap.0">Reading Time</figcaption>
+      </figure>
+      <figure class="gallery-item tilt-r bg-white p-2.5 pb-4 rounded-2xl shadow-polaroid">
+        <img src="https://placehold.co/400x500/EDE9FE/6366F1/png?text=Story+Circle" data-i18n-alt="gal.alt.1" alt="Teacher leading a story circle with children" class="w-full h-56 object-cover rounded-xl" loading="lazy" />
+        <figcaption class="mt-2 text-center text-xs font-semibold text-slate-500" data-i18n="gal.cap.1">Story Circle</figcaption>
+      </figure>
+      <figure class="gallery-item tilt-l bg-white p-2.5 pb-4 rounded-2xl shadow-polaroid">
+        <img src="https://placehold.co/400x500/E0F2FE/0284C7/png?text=Art+%26+Crafts" data-i18n-alt="gal.alt.2" alt="Children doing arts and crafts" class="w-full h-56 object-cover rounded-xl" loading="lazy" />
+        <figcaption class="mt-2 text-center text-xs font-semibold text-slate-500" data-i18n="gal.cap.2">Art &amp; Crafts</figcaption>
+      </figure>
+      <figure class="gallery-item tilt-r bg-white p-2.5 pb-4 rounded-2xl shadow-polaroid">
+        <img src="https://placehold.co/400x500/EEF4FF/4F8EF7/png?text=Homework+Help" data-i18n-alt="gal.alt.3" alt="Teacher helping student with homework" class="w-full h-56 object-cover rounded-xl" loading="lazy" />
+        <figcaption class="mt-2 text-center text-xs font-semibold text-slate-500" data-i18n="gal.cap.3">Homework Help</figcaption>
+      </figure>
+      <figure class="gallery-item tilt-r bg-white p-2.5 pb-4 rounded-2xl shadow-polaroid">
+        <img src="https://placehold.co/400x500/D1FAE5/059669/png?text=Snack+Break" data-i18n-alt="gal.alt.4" alt="Children sharing a healthy snack" class="w-full h-56 object-cover rounded-xl" loading="lazy" />
+        <figcaption class="mt-2 text-center text-xs font-semibold text-slate-500" data-i18n="gal.cap.4">Snack Break</figcaption>
+      </figure>
+      <figure class="gallery-item tilt-l bg-white p-2.5 pb-4 rounded-2xl shadow-polaroid">
+        <img src="https://placehold.co/400x500/EDE9FE/6366F1/png?text=Group+Learning" data-i18n-alt="gal.alt.5" alt="Small group learning session" class="w-full h-56 object-cover rounded-xl" loading="lazy" />
+        <figcaption class="mt-2 text-center text-xs font-semibold text-slate-500" data-i18n="gal.cap.5">Group Learning</figcaption>
+      </figure>
+      <figure class="gallery-item tilt-l bg-white p-2.5 pb-4 rounded-2xl shadow-polaroid">
+        <img src="https://placehold.co/400x500/EEF4FF/4F8EF7/png?text=Holiday+Fun" data-i18n-alt="gal.alt.6" alt="Children enjoying a holiday programme activity" class="w-full h-56 object-cover rounded-xl" loading="lazy" />
+        <figcaption class="mt-2 text-center text-xs font-semibold text-slate-500" data-i18n="gal.cap.6">Holiday Fun</figcaption>
+      </figure>
+      <figure class="gallery-item tilt-r bg-white p-2.5 pb-4 rounded-2xl shadow-polaroid">
+        <img src="https://placehold.co/400x500/E0F2FE/0284C7/png?text=Our+Classroom" data-i18n-alt="gal.alt.7" alt="Bright tidy classroom at Edupower" class="w-full h-56 object-cover rounded-xl" loading="lazy" />
+        <figcaption class="mt-2 text-center text-xs font-semibold text-slate-500" data-i18n="gal.cap.7">Our Classroom</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section id="faq" class="py-16 sm:py-20 bg-white">
+  <div class="max-w-3xl mx-auto px-5 sm:px-8">
+    <div class="text-center">
+      <span class="section-label justify-center text-brand-blue font-bold text-sm uppercase tracking-wider" data-i18n="faq.label">FAQ</span>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-bold" data-i18n="faq.h2">Common questions from parents.</h2>
+      <p class="mt-3 text-slate-500" data-i18n-html="faq.sub">Don't see your question? <a href="https://wa.me/60124228274" target="_blank" rel="noopener" class="text-brand-blue font-semibold underline-offset-4 hover:underline">WhatsApp us</a> — we'll be happy to help.</p>
+    </div>
+    <div class="mt-10 space-y-3">
+      <details class="group bg-brand-bg border border-slate-200 rounded-2xl shadow-card">
+        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-left text-brand-navy">
+          <span data-i18n="faq.q1">What ages of children do you cater to?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-blue shrink-0"></i>
+        </summary>
+        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-slate-600" data-i18n="faq.a1">We focus on primary school children aged 6 to 12 (Standard 1 to Standard 6). Whether your child needs help with a specific subject, after-school care, or a full daycare programme, we've got something that fits.</div>
+      </details>
+      <details class="group bg-brand-bg border border-slate-200 rounded-2xl shadow-card">
+        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-left text-brand-navy">
+          <span data-i18n="faq.q2">What subjects do you teach?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-blue shrink-0"></i>
+        </summary>
+        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-slate-600" data-i18n="faq.a2">English, Math, Science, Chinese (BC), and Malay (BM) — the core primary school subjects. Lessons are aligned to the Malaysian KSSR syllabus.</div>
+      </details>
+      <details class="group bg-brand-bg border border-slate-200 rounded-2xl shadow-card">
+        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-left text-brand-navy">
+          <span data-i18n="faq.q3">Do you provide meals for daycare students?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-blue shrink-0"></i>
+        </summary>
+        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-slate-600" data-i18n="faq.a3">Yes. Daycare and after-school care students are served a hot lunch and tea-time snack each day, with healthy options included. Special dietary needs can be discussed when you enrol.</div>
+      </details>
+      <details class="group bg-brand-bg border border-slate-200 rounded-2xl shadow-card">
+        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-left text-brand-navy">
+          <span data-i18n="faq.q4">What are your operating hours?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-blue shrink-0"></i>
+        </summary>
+        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-slate-600" data-i18n="faq.a4">We are typically open Monday to Friday during school hours and into the early evening, with reduced hours on Saturdays. Please WhatsApp us for current operating hours and class timings.</div>
+      </details>
+      <details class="group bg-brand-bg border border-slate-200 rounded-2xl shadow-card">
+        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-left text-brand-navy">
+          <span data-i18n="faq.q5">How do I enrol my child?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-blue shrink-0"></i>
+        </summary>
+        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-slate-600" data-i18n-html="faq.a5">The easiest way is to <a href="https://wa.me/60124228274" target="_blank" rel="noopener" class="text-brand-blue font-semibold">WhatsApp us</a>. Tell us your child's age and what you're looking for, and we'll arrange a quick chat or visit.</div>
+      </details>
+      <details class="group bg-brand-bg border border-slate-200 rounded-2xl shadow-card">
+        <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 font-semibold text-left text-brand-navy">
+          <span data-i18n="faq.q6">Are your teachers qualified?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-blue shrink-0"></i>
+        </summary>
+        <div class="px-5 sm:px-6 pb-5 sm:pb-6 text-slate-600" data-i18n="faq.a6">Yes. Our teachers are experienced educators with backgrounds in primary education and a genuine love for working with children. We're happy to introduce you to the team during your visit.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONTACT -->
+<section id="contact" class="py-16 sm:py-20 bg-brand-sky grain">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-10 lg:gap-14">
+    <div>
+      <span class="section-label text-brand-blue font-bold text-sm uppercase tracking-wider" data-i18n="contact.label">Get In Touch</span>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-bold" data-i18n="contact.h2">We'd love to meet your family.</h2>
+      <p class="mt-4 text-slate-600" data-i18n="contact.p">Have a question, or ready to enrol? Reach out — we usually reply within the hour during operating times.</p>
+      <ul class="mt-8 space-y-5">
+        <li class="flex gap-4">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-white text-brand-blue shadow-card shrink-0"><i data-lucide="map-pin" class="w-5 h-5"></i></span>
+          <div>
+            <div class="font-semibold text-brand-navy" data-i18n="contact.addr.title">Address</div>
+            <div class="text-slate-600">Taman Botani, Ipoh, Perak, Malaysia<br>
+              <span class="text-slate-400 italic text-sm" data-i18n="contact.addr.todo">(Full address to be confirmed)</span>
+            </div>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-white text-brand-blue shadow-card shrink-0"><i data-lucide="phone" class="w-5 h-5"></i></span>
+          <div>
+            <div class="font-semibold text-brand-navy" data-i18n="contact.phone.title">Phone</div>
+            <a href="tel:+60124228274" class="text-slate-600 hover:text-brand-blue">+60 12-422 8274</a>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-white text-brand-whatsapp shadow-card shrink-0"><i data-lucide="message-circle" class="w-5 h-5"></i></span>
+          <div>
+            <div class="font-semibold text-brand-navy" data-i18n="contact.wa.title">WhatsApp</div>
+            <a href="https://wa.me/60124228274" target="_blank" rel="noopener" class="text-slate-600 hover:text-brand-whatsapp" data-i18n="contact.wa.link">Chat with us on WhatsApp</a>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-white text-brand-indigo shadow-card shrink-0"><i data-lucide="mail" class="w-5 h-5"></i></span>
+          <div>
+            <div class="font-semibold text-brand-navy" data-i18n="contact.email.title">Email</div>
+            <!-- TODO: Replace with real business email -->
+            <span class="text-slate-400 italic">hello@edupower.my (placeholder)</span>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-white text-sky-500 shadow-card shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></span>
+          <div>
+            <div class="font-semibold text-brand-navy" data-i18n="contact.hours.title">Operating Hours</div>
+            <!-- TODO: Confirm hours -->
+            <div class="text-slate-600">
+              <span data-i18n="contact.hours.mf">Mon–Fri:</span> <span class="text-slate-400 italic" data-i18n="contact.hours.tbc">to be confirmed</span><br>
+              <span data-i18n="contact.hours.sat">Sat:</span> <span class="text-slate-400 italic" data-i18n="contact.hours.tbc">to be confirmed</span><br>
+              <span data-i18n="contact.hours.sun">Sun: Closed</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <a href="https://wa.me/60124228274?text=Hi%20Edupower%2C%20I'd%20like%20to%20enquire%20about%20your%20services"
+         target="_blank" rel="noopener"
+         class="btn mt-8 inline-flex items-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappdark text-white font-bold px-6 py-3.5 rounded-full shadow-bluelg">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span data-i18n="contact.cta">Message Us on WhatsApp</span>
+      </a>
+    </div>
+    <div>
+      <div class="rounded-[28px] overflow-hidden shadow-bluelg ring-1 ring-slate-200 bg-white">
+        <!-- TODO: Replace iframe src with precise embed URL once address is finalised -->
+        <iframe src="https://www.google.com/maps?q=Taman+Botani,+Ipoh,+Perak,+Malaysia&output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                data-i18n-title="contact.map.title"
+                title="Map showing Edupower's location in Taman Botani, Ipoh"
+                class="w-full h-[420px] sm:h-[520px] border-0"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 9. FOOTER -->
+<footer class="bg-brand-navy text-slate-400">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="grid place-items-center w-10 h-10 rounded-2xl bg-brand-blue text-white">
+          <i data-lucide="book-open" class="w-5 h-5"></i>
+        </span>
+        <span class="font-display font-bold text-xl text-white">Edu<span class="text-brand-blue">power</span></span>
+      </div>
+      <p class="mt-4 text-sm text-slate-400" data-i18n="footer.tagline">A warm, family-run tuition centre and daycare in Taman Botani, Ipoh — helping children learn, grow, and thrive.</p>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-4" data-i18n="footer.quicklinks">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#home"    class="hover:text-brand-blue transition-colors" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about"   class="hover:text-brand-blue transition-colors" data-i18n="about.label2">About</a></li>
+        <li><a href="#why-us"  class="hover:text-brand-blue transition-colors" data-i18n="nav.whyus">Why Us</a></li>
+        <li><a href="#gallery" class="hover:text-brand-blue transition-colors" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="#faq"     class="hover:text-brand-blue transition-colors" data-i18n="nav.faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-4" data-i18n="nav.services">Services</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#services" class="hover:text-brand-blue transition-colors" data-i18n="svc.tuition.title">Tuition Classes</a></li>
+        <li><a href="#services" class="hover:text-brand-blue transition-colors" data-i18n="svc.daycare.title">Daycare</a></li>
+        <li><a href="#services" class="hover:text-brand-blue transition-colors" data-i18n="svc.after.title">After-school Care</a></li>
+        <li><a href="#services" class="hover:text-brand-blue transition-colors" data-i18n="svc.holiday.title">Holiday Programmes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-4" data-i18n="nav.contact">Contact</h4>
+      <ul class="space-y-2 text-sm">
+        <li class="flex gap-2"><i data-lucide="map-pin" class="w-4 h-4 mt-1 shrink-0 text-brand-blue"></i>Taman Botani, Ipoh, Perak</li>
+        <li class="flex gap-2"><i data-lucide="phone"   class="w-4 h-4 mt-1 shrink-0 text-brand-blue"></i><a href="tel:+60124228274" class="hover:text-brand-blue transition-colors">+60 12-422 8274</a></li>
+        <li class="flex gap-2"><i data-lucide="message-circle" class="w-4 h-4 mt-1 shrink-0 text-brand-blue"></i><a href="https://wa.me/60124228274" target="_blank" rel="noopener" class="hover:text-brand-blue transition-colors">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 text-xs text-slate-500 flex flex-col sm:flex-row gap-2 sm:items-center sm:justify-between">
+      <span data-i18n="footer.copyright">© 2026 Edupower. All rights reserved.</span>
+      <span data-i18n="footer.made">Made with care in Ipoh, Malaysia.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 10. FLOATING WHATSAPP -->
+<a href="https://wa.me/60124228274?text=Hi%20Edupower%2C%20I'd%20like%20to%20enquire%20about%20your%20services"
+   target="_blank" rel="noopener"
+   data-i18n-aria="wa.float.aria"
+   aria-label="Chat with Edupower on WhatsApp"
+   class="wa-float fixed bottom-5 right-5 z-50 grid place-items-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-brand-whatsapp text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-emerald-200">
+  <i data-lucide="message-circle" class="w-7 h-7 sm:w-8 sm:h-8"></i>
+</a>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+// ─── TRANSLATIONS ─────────────────────────────────────────────────────────────
+const WA = 'https://wa.me/60124228274';
+const WA_EN = `<a href="${WA}" target="_blank" rel="noopener" class="text-brand-blue font-semibold">WhatsApp us</a>`;
+const WA_MS = `<a href="${WA}" target="_blank" rel="noopener" class="text-brand-blue font-semibold">WhatsApp kami</a>`;
+const WA_ZH = `<a href="${WA}" target="_blank" rel="noopener" class="text-brand-blue font-semibold">WhatsApp我们</a>`;
+
+const T = {
+  en: {
+    'a11y.skip':'Skip to content',
+    'nav.home':'Home','nav.services':'Services','nav.whyus':'Why Us',
+    'nav.gallery':'Gallery','nav.faq':'FAQ','nav.contact':'Contact','nav.whatsapp':'WhatsApp Us',
+    'hero.badge':'Tuition Centre & Daycare in Ipoh',
+    'hero.h1':'A place where your child <span class="text-brand-blue">learns,</span> <span class="text-brand-blue">grows</span> <span class="text-brand-navy">&amp;</span> <span class="text-brand-blue">thrives</span>',
+    'hero.sub':"Edupower is Taman Botani's trusted tuition centre and daycare for primary school children — small classes, caring teachers, and a safe, conducive learning environment.",
+    'hero.cta.wa':'WhatsApp Us','hero.cta.services':'View Services',
+    'hero.trust':'Loved by parents across Ipoh',
+    'hero.card1.title':'Safe & Caring','hero.card1.sub':'Trusted by parents',
+    'hero.card2.title':'Small Classes','hero.card2.sub':'Personal attention',
+    'hero.img.alt':'Children smiling and learning together at Edupower',
+    'about.label':'About Edupower','about.label2':'About',
+    'about.h2':'A second home where every child feels seen.',
+    'about.p1':"At Edupower, we believe every child deserves a learning space that feels as warm as home. From after-school tuition to all-day daycare, our caring teachers help your child build confidence, curiosity, and strong study habits — at a pace that works for them.",
+    'about.p2':'Right here in Taman Botani, Ipoh, we keep our class sizes small so no child gets left behind. We focus on the things that matter most: kindness, consistency, and steady progress.',
+    'about.stat1.label':'Small Class Sizes','about.stat1.sub':'Teacher-to-student ratio',
+    'about.stat2.label':'Caring Teachers','about.stat2.sub':'Patient & experienced',
+    'about.stat3.label':'Years Experience','about.stat3.sub':'Serving Ipoh families',
+    'about.stat4.label':'Happy Students','about.stat4.sub':'Past & present',
+    'services.label':'Our Services','services.h2':'Care and learning, all under one roof.',
+    'services.p':"From homework help to a full day of supervised care, here's how Edupower supports your family's everyday.",
+    'svc.tuition.title':'Tuition Classes','svc.tuition.desc':'Subject tuition for primary school children, taught patiently and clearly so concepts actually stick.',
+    'svc.chip.english':'English','svc.chip.math':'Math','svc.chip.science':'Science','svc.chip.chinese':'Chinese','svc.chip.malay':'Malay',
+    'svc.daycare.title':'Daycare','svc.daycare.desc':'Safe, nurturing supervision in a clean, child-friendly space — so working parents have peace of mind.',
+    'svc.daycare.li1':'Caring, watchful staff','svc.daycare.li2':'Healthy meals & snacks','svc.daycare.li3':'Quiet rest time',
+    'svc.after.title':'After-school Care','svc.after.desc':'School pickup, supervised homework, and a hot meal — your child stays productive after the bell.',
+    'svc.after.li1':'School pickup','svc.after.li2':'Homework supervision','svc.after.li3':'Lunch & tea provided',
+    'svc.holiday.title':'Holiday Programmes','svc.holiday.desc':'Engaging activities during school breaks — crafts, games, and learning that feels like fun.',
+    'svc.holiday.li1':'Themed weekly activities','svc.holiday.li2':'Light revision built in','svc.holiday.li3':'School holidays only',
+    'whyus.label':'Why Choose Edupower','whyus.h2':'Built around the things parents care about.',
+    'whyus.c1.title':'Small Class Sizes','whyus.c1.desc':'Fewer students per class so every child gets the attention they deserve.',
+    'whyus.c2.title':'Experienced Teachers','whyus.c2.desc':'Patient, qualified educators who genuinely enjoy working with children.',
+    'whyus.c3.title':'Affordable Fees','whyus.c3.desc':'Honest, family-friendly pricing — quality care without the strain on your budget.',
+    'whyus.c4.title':'Safe & Nurturing','whyus.c4.desc':'A clean, secure environment where your child feels welcomed and protected.',
+    'whyus.c5.title':'Conducive Atmosphere','whyus.c5.desc':'Quiet spaces, friendly faces, and routines that help children focus and learn.',
+    'whyus.c6.title':'Personalised Attention','whyus.c6.desc':'We notice when a child is struggling — and we slow down to help them through it.',
+    'gallery.label':'Gallery','gallery.h2':'A peek inside Edupower.',
+    'gallery.p':'Bright spaces, busy minds, and lots of smiles.','gallery.note':'(Photos below are placeholders — swap with your own.)',
+    'gal.cap.0':'Reading Time','gal.cap.1':'Story Circle','gal.cap.2':'Art & Crafts','gal.cap.3':'Homework Help',
+    'gal.cap.4':'Snack Break','gal.cap.5':'Group Learning','gal.cap.6':'Holiday Fun','gal.cap.7':'Our Classroom',
+    'gal.alt.0':'Children reading together at Edupower','gal.alt.1':'Teacher leading a story circle with children',
+    'gal.alt.2':'Children doing arts and crafts','gal.alt.3':'Teacher helping student with homework',
+    'gal.alt.4':'Children sharing a healthy snack','gal.alt.5':'Small group learning session',
+    'gal.alt.6':'Children enjoying a holiday programme activity','gal.alt.7':'Bright tidy classroom at Edupower',
+    'faq.label':'FAQ','faq.h2':'Common questions from parents.',
+    'faq.sub':`Don't see your question? ${WA_EN} — we'll be happy to help.`,
+    'faq.q1':'What ages of children do you cater to?',
+    'faq.a1':"We focus on primary school children aged 6 to 12 (Standard 1 to Standard 6). Whether your child needs help with a specific subject, after-school care, or a full daycare programme, we've got something that fits.",
+    'faq.q2':'What subjects do you teach?','faq.a2':'English, Math, Science, Chinese (BC), and Malay (BM) — the core primary school subjects. Lessons are aligned to the Malaysian KSSR syllabus.',
+    'faq.q3':'Do you provide meals for daycare students?','faq.a3':"Yes. Daycare and after-school care students are served a hot lunch and tea-time snack each day, with healthy options included. Special dietary needs can be discussed when you enrol.",
+    'faq.q4':'What are your operating hours?','faq.a4':'We are typically open Monday to Friday during school hours and into the early evening, with reduced hours on Saturdays. Please WhatsApp us for current operating hours and class timings.',
+    'faq.q5':'How do I enrol my child?','faq.a5':`The easiest way is to ${WA_EN}. Tell us your child's age and what you're looking for, and we'll arrange a quick chat or visit.`,
+    'faq.q6':'Are your teachers qualified?','faq.a6':"Yes. Our teachers are experienced educators with backgrounds in primary education and a genuine love for working with children. We're happy to introduce you to the team during your visit.",
+    'contact.label':'Get In Touch','contact.h2':"We'd love to meet your family.",'contact.p':"Have a question, or ready to enrol? Reach out — we usually reply within the hour during operating times.",
+    'contact.addr.title':'Address','contact.addr.todo':'(Full address to be confirmed)',
+    'contact.phone.title':'Phone','contact.wa.title':'WhatsApp','contact.wa.link':'Chat with us on WhatsApp',
+    'contact.email.title':'Email','contact.hours.title':'Operating Hours',
+    'contact.hours.mf':'Mon–Fri:','contact.hours.sat':'Sat:','contact.hours.tbc':'to be confirmed','contact.hours.sun':'Sun: Closed',
+    'contact.cta':'Message Us on WhatsApp','contact.map.title':"Map showing Edupower's location in Taman Botani, Ipoh",
+    'footer.tagline':'A warm, family-run tuition centre and daycare in Taman Botani, Ipoh — helping children learn, grow, and thrive.',
+    'footer.quicklinks':'Quick Links','footer.copyright':'© 2026 Edupower. All rights reserved.','footer.made':'Made with care in Ipoh, Malaysia.',
+    'wa.float.aria':'Chat with Edupower on WhatsApp',
+  },
+  ms: {
+    'a11y.skip':'Pergi ke kandungan','nav.home':'Utama','nav.services':'Perkhidmatan','nav.whyus':'Kenapa Kami',
+    'nav.gallery':'Galeri','nav.faq':'Soalan Lazim','nav.contact':'Hubungi Kami','nav.whatsapp':'WhatsApp Kami',
+    'hero.badge':'Pusat Tuisyen & Asuhan di Ipoh',
+    'hero.h1':'Tempat anak anda <span class="text-brand-blue">belajar,</span> <span class="text-brand-blue">membesar</span> <span class="text-brand-navy">&amp;</span> <span class="text-brand-blue">berjaya</span>',
+    'hero.sub':"Edupower adalah pusat tuisyen dan penjagaan kanak-kanak yang dipercayai di Taman Botani, Ipoh — kelas kecil, guru-guru yang prihatin, dan persekitaran pembelajaran yang selamat dan kondusif.",
+    'hero.cta.wa':'WhatsApp Kami','hero.cta.services':'Lihat Perkhidmatan',
+    'hero.trust':'Dipercayai ibu bapa di seluruh Ipoh',
+    'hero.card1.title':'Selamat & Penyayang','hero.card1.sub':'Dipercayai ibu bapa',
+    'hero.card2.title':'Kelas Kecil','hero.card2.sub':'Perhatian peribadi',
+    'hero.img.alt':'Kanak-kanak tersenyum dan belajar bersama di Edupower',
+    'about.label':'Tentang Edupower','about.label2':'Tentang',
+    'about.h2':'Rumah kedua di mana setiap kanak-kanak dihargai.',
+    'about.p1':'Di Edupower, kami percaya setiap kanak-kanak berhak mendapat ruang pembelajaran yang terasa seperti rumah sendiri. Daripada tuisyen selepas sekolah hingga penjagaan sepenuh hari, guru-guru kami yang penyayang membantu anak anda membina keyakinan, rasa ingin tahu, dan tabiat belajar yang baik — mengikut kadar yang sesuai untuk mereka.',
+    'about.p2':'Di sini di Taman Botani, Ipoh, kami mengekalkan saiz kelas yang kecil supaya tiada kanak-kanak yang tertinggal. Kami memberi tumpuan kepada perkara yang paling penting: kebaikan, konsistensi, dan kemajuan yang berterusan.',
+    'about.stat1.label':'Saiz Kelas Kecil','about.stat1.sub':'Nisbah guru-pelajar',
+    'about.stat2.label':'Guru Penyayang','about.stat2.sub':'Sabar & berpengalaman',
+    'about.stat3.label':'Tahun Pengalaman','about.stat3.sub':'Berkhidmat untuk keluarga Ipoh',
+    'about.stat4.label':'Pelajar Gembira','about.stat4.sub':'Dahulu & kini',
+    'services.label':'Perkhidmatan Kami','services.h2':'Jagaan dan pembelajaran, di bawah satu bumbung.',
+    'services.p':'Daripada bantuan kerja rumah hinggalah kepada penjagaan sepenuh hari, inilah cara Edupower menyokong kehidupan seharian keluarga anda.',
+    'svc.tuition.title':'Kelas Tuisyen','svc.tuition.desc':'Tuisyen mata pelajaran untuk kanak-kanak sekolah rendah, diajar dengan sabar dan jelas supaya konsep benar-benar difahami.',
+    'svc.chip.english':'Bahasa Inggeris','svc.chip.math':'Matematik','svc.chip.science':'Sains','svc.chip.chinese':'Bahasa Cina','svc.chip.malay':'Bahasa Melayu',
+    'svc.daycare.title':'Penjagaan Harian','svc.daycare.desc':'Pengawasan yang selamat dan penyayang dalam ruang yang bersih dan mesra kanak-kanak — supaya ibu bapa yang bekerja tenang hati.',
+    'svc.daycare.li1':'Kakitangan yang prihatin dan berjaga-jaga','svc.daycare.li2':'Makanan & snek yang sihat','svc.daycare.li3':'Masa rehat yang tenang',
+    'svc.after.title':'Penjagaan Selepas Sekolah','svc.after.desc':'Jemput sekolah, kerja rumah terkawal, dan makan tengah hari — anak anda kekal produktif selepas tamat sekolah.',
+    'svc.after.li1':'Jemputan sekolah','svc.after.li2':'Pengawasan kerja rumah','svc.after.li3':'Makan tengah hari & petang disediakan',
+    'svc.holiday.title':'Program Cuti Sekolah','svc.holiday.desc':'Aktiviti yang menarik semasa cuti sekolah — kraftangan, permainan, dan pembelajaran yang terasa seperti keseronokan.',
+    'svc.holiday.li1':'Aktiviti mingguan bertema','svc.holiday.li2':'Ulang kaji ringan disertakan','svc.holiday.li3':'Semasa cuti sekolah sahaja',
+    'whyus.label':'Kenapa Pilih Edupower','whyus.h2':'Dibina berdasarkan apa yang penting bagi ibu bapa.',
+    'whyus.c1.title':'Saiz Kelas Kecil','whyus.c1.desc':'Bilangan pelajar yang lebih sedikit dalam setiap kelas supaya setiap kanak-kanak mendapat perhatian yang sewajarnya.',
+    'whyus.c2.title':'Guru Berpengalaman','whyus.c2.desc':'Pendidik yang sabar dan berkelayakan yang benar-benar suka bekerja dengan kanak-kanak.',
+    'whyus.c3.title':'Yuran Berpatutan','whyus.c3.desc':'Harga yang mesra keluarga — penjagaan berkualiti tanpa membebankan bajet anda.',
+    'whyus.c4.title':'Persekitaran Selamat & Penyayang','whyus.c4.desc':'Persekitaran yang bersih dan selamat di mana anak anda berasa diterima dan dilindungi.',
+    'whyus.c5.title':'Suasana Kondusif','whyus.c5.desc':'Ruang yang tenang, wajah-wajah yang mesra, dan rutin yang membantu kanak-kanak fokus dan belajar.',
+    'whyus.c6.title':'Perhatian Peribadi','whyus.c6.desc':'Kami perasan apabila kanak-kanak menghadapi kesukaran — dan kami akan melambatkan untuk membantu mereka.',
+    'gallery.label':'Galeri','gallery.h2':'Sekilas pandang dalam Edupower.',
+    'gallery.p':'Ruang yang cerah, fikiran yang sibuk, dan banyak senyuman.','gallery.note':'(Gambar di bawah adalah pengganti — gantikan dengan gambar anda sendiri.)',
+    'gal.cap.0':'Masa Membaca','gal.cap.1':'Bulatan Cerita','gal.cap.2':'Seni & Kraftangan','gal.cap.3':'Bantuan Kerja Rumah',
+    'gal.cap.4':'Masa Rehat Snek','gal.cap.5':'Pembelajaran Berkumpulan','gal.cap.6':'Keseronokan Cuti','gal.cap.7':'Bilik Darjah Kami',
+    'gal.alt.0':'Kanak-kanak membaca bersama di Edupower','gal.alt.1':'Guru memimpin bulatan cerita bersama kanak-kanak',
+    'gal.alt.2':'Kanak-kanak melakukan seni dan kraftangan','gal.alt.3':'Guru membantu pelajar dengan kerja rumah',
+    'gal.alt.4':'Kanak-kanak berkongsi snek yang sihat','gal.alt.5':'Sesi pembelajaran kumpulan kecil',
+    'gal.alt.6':'Kanak-kanak menikmati aktiviti program cuti','gal.alt.7':'Bilik darjah yang cerah dan kemas di Edupower',
+    'faq.label':'Soalan Lazim','faq.h2':'Soalan lazim daripada ibu bapa.',
+    'faq.sub':`Tidak jumpa soalan anda? ${WA_MS} — kami sedia membantu.`,
+    'faq.q1':'Kanak-kanak berumur berapa yang dilayan?','faq.a1':'Kami menumpukan kepada kanak-kanak sekolah rendah berumur 6 hingga 12 tahun (Darjah 1 hingga Darjah 6). Sama ada anak anda memerlukan bantuan dalam mata pelajaran tertentu, penjagaan selepas sekolah, atau program penjagaan harian penuh, kami mempunyai sesuatu yang sesuai.',
+    'faq.q2':'Apakah mata pelajaran yang diajar?','faq.a2':'Bahasa Inggeris, Matematik, Sains, Bahasa Cina (BC), dan Bahasa Malaysia (BM) — mata pelajaran teras sekolah rendah. Pelajaran mengikut sukatan pelajaran KSSR Malaysia.',
+    'faq.q3':'Adakah anda menyediakan makanan untuk pelajar penjagaan harian?','faq.a3':'Ya. Pelajar penjagaan harian dan penjagaan selepas sekolah dihidangkan makan tengah hari yang panas dan snek masa petang setiap hari, dengan pilihan yang sihat disertakan. Keperluan diet khas boleh dibincangkan semasa pendaftaran.',
+    'faq.q4':'Apakah waktu operasi anda?','faq.a4':'Kami biasanya dibuka dari Isnin hingga Jumaat semasa waktu sekolah dan ke awal malam, dengan waktu yang dikurangkan pada hari Sabtu. Sila WhatsApp kami untuk waktu operasi dan waktu kelas semasa.',
+    'faq.q5':'Bagaimana saya mendaftarkan anak saya?','faq.a5':`Cara termudah adalah dengan ${WA_MS}. Beritahu kami umur anak anda dan apa yang anda cari, dan kami akan mengatur perbualan atau lawatan.`,
+    'faq.q6':'Adakah guru-guru anda berkelayakan?','faq.a6':"Ya. Guru-guru kami adalah pendidik berpengalaman dengan latar belakang dalam pendidikan rendah dan kecintaan yang tulus dalam bekerja dengan kanak-kanak. Kami dengan senang hati memperkenalkan anda kepada pasukan kami semasa lawatan anda.",
+    'contact.label':'Hubungi Kami','contact.h2':'Kami ingin bertemu keluarga anda.','contact.p':'Ada soalan, atau bersedia untuk mendaftar? Hubungi kami — kami biasanya membalas dalam masa sejam semasa waktu operasi.',
+    'contact.addr.title':'Alamat','contact.addr.todo':'(Alamat penuh akan disahkan)',
+    'contact.phone.title':'Telefon','contact.wa.title':'WhatsApp','contact.wa.link':'Berbual dengan kami di WhatsApp',
+    'contact.email.title':'E-mel','contact.hours.title':'Waktu Operasi',
+    'contact.hours.mf':'Isnin–Jumaat:','contact.hours.sat':'Sabtu:','contact.hours.tbc':'untuk disahkan','contact.hours.sun':'Ahad: Tutup',
+    'contact.cta':'Hubungi Kami di WhatsApp','contact.map.title':'Peta menunjukkan lokasi Edupower di Taman Botani, Ipoh',
+    'footer.tagline':'Pusat tuisyen dan penjagaan kanak-kanak yang mesra dan dikendalikan oleh keluarga di Taman Botani, Ipoh — membantu kanak-kanak belajar, membesar, dan berjaya.',
+    'footer.quicklinks':'Pautan Pantas','footer.copyright':'© 2026 Edupower. Hak cipta terpelihara.','footer.made':'Dibuat dengan penuh kasih sayang di Ipoh, Malaysia.',
+    'wa.float.aria':'Hubungi Edupower melalui WhatsApp',
+  },
+  zh: {
+    'a11y.skip':'跳至主要内容','nav.home':'首页','nav.services':'服务','nav.whyus':'为何选择我们',
+    'nav.gallery':'相册','nav.faq':'常见问题','nav.contact':'联系我们','nav.whatsapp':'WhatsApp 联系',
+    'hero.badge':'怡保补习中心与日托服务',
+    'hero.h1':'让孩子在这里<span class="text-brand-blue">学习</span><span class="text-brand-navy">、</span><span class="text-brand-blue">成长</span><span class="text-brand-navy">与</span><span class="text-brand-blue">茁壮</span>',
+    'hero.sub':'Edupower 是丹绒波打怡保值得信赖的小学补习中心与日托服务——小班制教学、用心关怀的老师，以及安全、有利学习的环境。',
+    'hero.cta.wa':'WhatsApp 联系我们','hero.cta.services':'查看服务',
+    'hero.trust':'深受怡保家长们喜爱',
+    'hero.card1.title':'安全放心','hero.card1.sub':'家长们的信赖之选',
+    'hero.card2.title':'小班制教学','hero.card2.sub':'个性化关注',
+    'hero.img.alt':'孩子们在 Edupower 一起微笑学习',
+    'about.label':'关于 Edupower','about.label2':'关于我们',
+    'about.h2':'一个让每个孩子都被重视的第二个家。',
+    'about.p1':'在 Edupower，我们相信每个孩子都值得拥有一个温暖如家的学习空间。从课后补习到全天日托，我们体贴的老师帮助孩子建立自信、求知欲和良好的学习习惯——以适合他们的步调前进。',
+    'about.p2':'我们位于怡保丹绒波打，保持小班制教学，确保每个孩子都不被落下。我们注重最重要的事情：善意、坚持和稳步进步。',
+    'about.stat1.label':'小班制教学','about.stat1.sub':'师生比例',
+    'about.stat2.label':'用心老师','about.stat2.sub':'耐心且经验丰富',
+    'about.stat3.label':'年丰富经验','about.stat3.sub':'服务怡保家庭',
+    'about.stat4.label':'快乐学生','about.stat4.sub':'过去与现在',
+    'services.label':'我们的服务','services.h2':'照护与学习，尽在一处。',
+    'services.p':'从作业辅导到全天照护，了解 Edupower 如何支持您家庭的日常生活。',
+    'svc.tuition.title':'补习课程','svc.tuition.desc':'为小学生提供学科补习，耐心清晰地教学，让概念真正被理解吸收。',
+    'svc.chip.english':'英语','svc.chip.math':'数学','svc.chip.science':'科学','svc.chip.chinese':'华语','svc.chip.malay':'马来语',
+    'svc.daycare.title':'日托服务','svc.daycare.desc':'在干净、儿童友好的环境中提供安全、关爱的监管——让在职父母安心。',
+    'svc.daycare.li1':'关爱且细心的工作人员','svc.daycare.li2':'健康餐点与小食','svc.daycare.li3':'安静的休息时间',
+    'svc.after.title':'课后托管','svc.after.desc':'学校接送、作业监督和热食——让孩子放学后继续充实地度过。',
+    'svc.after.li1':'学校接送','svc.after.li2':'作业辅导','svc.after.li3':'提供午餐与下午茶',
+    'svc.holiday.title':'假期课程','svc.holiday.desc':'学校假期期间的精彩活动——手工艺、游戏，以及寓教于乐的学习内容。',
+    'svc.holiday.li1':'每周主题活动','svc.holiday.li2':'包含轻松温习内容','svc.holiday.li3':'仅限学校假期',
+    'whyus.label':'为何选择 Edupower','whyus.h2':'以家长最关心的事情为核心。',
+    'whyus.c1.title':'小班制教学','whyus.c1.desc':'每班学生人数少，确保每个孩子都能得到应有的关注。',
+    'whyus.c2.title':'经验丰富的老师','whyus.c2.desc':'耐心、合格且真正热爱与孩子共事的教育工作者。',
+    'whyus.c3.title':'收费合理','whyus.c3.desc':'家庭友善的定价——优质照护，无需承受经济压力。',
+    'whyus.c4.title':'安全关爱的环境','whyus.c4.desc':'干净、安全的环境，让您的孩子感到受欢迎和被保护。',
+    'whyus.c5.title':'良好的学习氛围','whyus.c5.desc':'安静的空间、友善的面孔，以及帮助孩子专注学习的规律作息。',
+    'whyus.c6.title':'个性化关注','whyus.c6.desc':'我们会注意到孩子遇到困难时——并放慢脚步帮助他们克服。',
+    'gallery.label':'相册','gallery.h2':'走进 Edupower 看看。',
+    'gallery.p':'明亮的空间、忙碌的思维，还有满满的笑容。','gallery.note':'（以下图片为占位符——请替换为您自己的照片。）',
+    'gal.cap.0':'阅读时光','gal.cap.1':'故事圈','gal.cap.2':'艺术与手工','gal.cap.3':'作业辅导',
+    'gal.cap.4':'小食时间','gal.cap.5':'小组学习','gal.cap.6':'假期乐趣','gal.cap.7':'我们的课室',
+    'gal.alt.0':'孩子们在 Edupower 一起阅读','gal.alt.1':'老师带领孩子们围坐讲故事',
+    'gal.alt.2':'孩子们进行艺术与手工活动','gal.alt.3':'老师帮助学生完成作业',
+    'gal.alt.4':'孩子们分享健康小食','gal.alt.5':'小组学习课节',
+    'gal.alt.6':'孩子们享受假期课程活动','gal.alt.7':'Edupower 明亮整洁的课室',
+    'faq.label':'常见问题','faq.h2':'家长们的常见问题。',
+    'faq.sub':`没找到您的问题？${WA_ZH}——我们很乐意帮忙。`,
+    'faq.q1':'你们接收什么年龄的孩子？','faq.a1':'我们专注于6至12岁（一年级至六年级）的小学生。无论您的孩子需要特定科目的帮助、课后托管，还是全天日托课程，我们都有适合的选择。',
+    'faq.q2':'你们教授哪些科目？','faq.a2':'英语、数学、科学、华语（华文）和马来语（BM）——小学核心科目。课程配合马来西亚KSSR课程纲要。',
+    'faq.q3':'日托学生有提供餐点吗？','faq.a3':'有。日托和课后托管学生每天提供热腾腾的午餐和下午茶点，包含健康选项。特殊饮食需求可在报名时商议。',
+    'faq.q4':'你们的营业时间是什么时候？','faq.a4':'我们通常在上学日期间和傍晚开放，星期六则缩短营业时间。请WhatsApp我们了解最新营业时间和课程时间表。',
+    'faq.q5':'如何为孩子报名？','faq.a5':`最简单的方式是${WA_ZH}。告诉我们孩子的年龄和您的需求，我们将安排简短的交流或参观。`,
+    'faq.q6':'你们的老师是否具备资格？','faq.a6':'是的。我们的老师都是具有小学教育背景的经验教育工作者，真正热爱与孩子共事。我们很乐意在参观时向您介绍我们的团队。',
+    'contact.label':'联系我们','contact.h2':'我们很期待认识您的家庭。','contact.p':'有疑问，或准备好报名了？请联系我们——我们通常在营业时间内一小时内回复。',
+    'contact.addr.title':'地址','contact.addr.todo':'（完整地址待确认）',
+    'contact.phone.title':'电话','contact.wa.title':'WhatsApp','contact.wa.link':'在WhatsApp上与我们聊天',
+    'contact.email.title':'电子邮件','contact.hours.title':'营业时间',
+    'contact.hours.mf':'周一至周五:','contact.hours.sat':'周六:','contact.hours.tbc':'待确认','contact.hours.sun':'周日：休息',
+    'contact.cta':'WhatsApp 联系我们','contact.map.title':'显示Edupower在怡保丹绒波打位置的地图',
+    'footer.tagline':'怡保丹绒波打一家温馨的家庭经营补习中心与日托服务——帮助孩子学习、成长与茁壮。',
+    'footer.quicklinks':'快速链接','footer.copyright':'© 2026 Edupower 版权所有。','footer.made':'用心制作于怡保，马来西亚。',
+    'wa.float.aria':'通过WhatsApp联系Edupower',
+  },
+};
+
+// ─── ENGINE ──────────────────────────────────────────────────────────────────
+let currentLang = localStorage.getItem('edupower-lang') || 'en';
+
+function setLang(lang) {
+  if (!T[lang]) return;
+  currentLang = lang;
+  localStorage.setItem('edupower-lang', lang);
+  document.documentElement.lang = lang === 'zh' ? 'zh' : lang === 'ms' ? 'ms' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = T[lang][el.dataset.i18n]; if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const v = T[lang][el.dataset.i18nHtml]; if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    const v = T[lang][el.dataset.i18nAlt]; if (v !== undefined) el.setAttribute('alt', v);
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const v = T[lang][el.dataset.i18nAria]; if (v !== undefined) el.setAttribute('aria-label', v);
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    const v = T[lang][el.dataset.i18nTitle]; if (v !== undefined) el.setAttribute('title', v);
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+}
+
+// Init
+if (window.lucide) lucide.createIcons();
+setLang(currentLang);
+
+// Mobile menu
+const menuBtn = document.getElementById('menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuIcon = document.getElementById('menu-icon');
+if (menuBtn && mobileMenu) {
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (menuIcon) { menuIcon.setAttribute('data-lucide', open ? 'x' : 'menu'); if (window.lucide) lucide.createIcons(); }
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', 'false');
+    if (menuIcon) { menuIcon.setAttribute('data-lucide', 'menu'); if (window.lucide) lucide.createIcons(); }
+  }));
+}
+</script>
+</body>
+</html>
